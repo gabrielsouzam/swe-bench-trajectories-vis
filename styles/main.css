@@ -249,6 +249,12 @@ table,
   border-radius: 2px;
 }
 
+.legend__swatch--triangle {
+  width: 10px;
+  height: 8px;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
 .legend__swatch--line {
   width: 18px;
   height: var(--mark-line-width);
@@ -286,6 +292,12 @@ table,
 .tooltip__rows dd {
   margin: 0;
   text-align: right;
+}
+
+.tooltip__note {
+  margin-top: var(--space-2);
+  font-family: var(--font-family-mono);
+  overflow-wrap: anywhere;
 }
 
 .table-view {
@@ -533,6 +545,127 @@ table,
   fill: var(--color-text);
   font-size: var(--font-size-label);
   text-anchor: middle;
+}
+
+.event-sequence__sample {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-1);
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+}
+
+.event-sequence__sample[hidden] {
+  display: none;
+}
+
+.event-sequence__resample {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-axis);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--font-size-small);
+  cursor: pointer;
+}
+
+.event-sequence__instruction {
+  padding: var(--space-5) var(--space-4);
+  border: 1px dashed var(--color-grid);
+  color: var(--color-text-secondary);
+}
+
+.event-sequence__plot {
+  position: relative;
+  overflow-x: auto;
+}
+
+.event-sequence__canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.event-sequence__svg {
+  position: relative;
+  display: block;
+}
+
+.event-sequence__hit-area {
+  fill: transparent;
+}
+
+.event-sequence__passive,
+.event-sequence__focus {
+  pointer-events: none;
+}
+
+.event-sequence__axis .domain,
+.event-sequence__axis .tick line {
+  stroke: var(--color-axis);
+}
+
+.event-sequence__axis .tick text,
+.event-sequence__axis-title {
+  fill: var(--color-text-secondary);
+  font-size: var(--font-size-label);
+  font-family: var(--font-family);
+}
+
+.event-sequence__axis-title {
+  text-anchor: end;
+}
+
+.event-sequence__block-header {
+  fill: var(--color-text);
+  font-size: var(--font-size-small);
+  font-weight: 600;
+}
+
+.event-sequence__lane {
+  stroke: var(--color-grid);
+}
+
+.event-sequence__row {
+  cursor: pointer;
+  outline: none;
+}
+
+.event-sequence__row-target {
+  fill: transparent;
+}
+
+.event-sequence__row:focus-visible .event-sequence__row-target {
+  stroke: var(--color-text);
+  stroke-width: 2px;
+}
+
+.event-sequence__row-label,
+.event-sequence__lane-label {
+  font-size: var(--font-size-label);
+  text-anchor: end;
+  dominant-baseline: middle;
+}
+
+.event-sequence__row-label {
+  fill: var(--color-text);
+}
+
+.event-sequence__row[aria-expanded='true'] .event-sequence__row-label {
+  font-weight: 600;
+}
+
+.event-sequence__lane-label {
+  fill: var(--color-text-secondary);
+}
+
+.event-sequence__focus {
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 1.5px;
 }
 
 /* Breakpoint is literal: custom properties are not allowed in media queries. */

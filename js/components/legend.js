@@ -1,5 +1,5 @@
 /**
- * items: [{ label, color, shape }] with shape 'line' or 'square'.
+ * items: [{ label, color, shape }] with shape 'line', 'square' or 'triangle'.
  */
 export function createLegend(container, items) {
   const list = d3.select(container)

@@ -88,6 +88,28 @@ export const LABELS = {
       colorClass: 'Classe'
     }
   },
+  sequence: {
+    ariaLabel: 'Comandos das execuções selecionadas, um retângulo por comando colorido pela etapa',
+    instruction: 'Selecione execuções nas coordenadas paralelas, no grafo de transições, no scatterplot '
+      + 'ou no mapa de calor para ver os comandos de cada uma.',
+    resample: 'Trocar amostra',
+    blocks: { resolved: 'Resolveram', failed: 'Falharam' },
+    axis: 'Posição do comando',
+    errorLegend: 'comando com erro',
+    tooltip: {
+      position: 'Posição',
+      stage: 'Etapa',
+      returnCode: 'Código de retorno',
+      noCode: 'sem código',
+      loading: 'carregando…',
+      unavailable: 'texto indisponível'
+    },
+    table: {
+      caption: 'Execuções mostradas na sequência, com o número de comandos por etapa',
+      commands: 'Comandos',
+      failedCommands: 'Com erro'
+    }
+  },
   loadError: 'Não foi possível carregar os dados. Abra a página por um servidor local (python3 -m http.server) em vez de abrir o arquivo diretamente.'
 };
 
@@ -175,4 +197,35 @@ export function formatGraphBase({ count, resolved, failed, modelLabel, fromSelec
 
 export function formatSelectionMissesModel(modelLabel) {
   return `Nenhuma execução selecionada é de ${modelLabel}; o grafo mostra todas as filtradas.`;
+}
+
+export function formatInstanceShort(instanceName) {
+  return instanceName.split('__').pop();
+}
+
+export function formatSequenceRowLabel(instanceName, modelId) {
+  return `${formatInstanceShort(instanceName)} · ${MODEL_SHORT_LABELS[modelId]}`;
+}
+
+export function formatSequenceRowAria(rowLabel, run, expanded) {
+  const action = expanded ? 'fecha' : 'abre';
+  return `${rowLabel}, ${formatResult(run.resolved).toLowerCase()}, ${formatCount(run.commands)} comandos, `
+    + `${formatCount(run.failedCommands)} com erro. Enter ${action} as faixas por categoria.`;
+}
+
+export function formatBlockHeader(result, shown, total) {
+  const count = shown < total ? `${formatCount(shown)} de ${formatCount(total)}` : formatCount(total);
+  return `${LABELS.sequence.blocks[result]} (${count})`;
+}
+
+export function formatSequenceSummary(count) {
+  return `${formatCount(count)} ${count === 1 ? 'execução selecionada' : 'execuções selecionadas'}`;
+}
+
+export function formatSampleNotice(shown, total) {
+  return `Mostrando uma amostra de ${formatCount(shown)} das ${formatCount(total)} execuções selecionadas.`;
+}
+
+export function formatCommandPosition(position, total) {
+  return `${formatCount(position)} de ${formatCount(total)}`;
 }
