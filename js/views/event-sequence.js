@@ -4,7 +4,8 @@ import {
 } from '../labels.js';
 import { MODEL_ORDER, loadCommandBlock } from '../data.js';
 import {
-  LABEL_WIDTH, buildSequenceBlocks, computeSequenceLayout, countCommandsByStage, findCellAt, sampleRuns
+  LABEL_WIDTH, buildSequenceBlocks, computeReservedHeight, computeSequenceLayout, countCommandsByStage, findCellAt,
+  sampleRuns
 } from '../derive/event-sequence.js';
 import { createLegend } from '../components/legend.js';
 import { createTableView } from '../components/table-view.js';
@@ -43,7 +44,7 @@ export function createEventSequence(container, { data, state, theme }) {
 
   const root = d3.select(container).classed('event-sequence', true);
   const header = root.append('div').attr('class', 'view-header');
-  const status = header.append('div').attr('aria-live', 'polite');
+  const status = header.append('div').attr('class', 'event-sequence__status').attr('aria-live', 'polite');
   const summary = status.append('p').attr('class', 'view-header__summary');
   const sampleBar = status.append('p').attr('class', 'event-sequence__sample');
   const sampleNotice = sampleBar.append('span');
@@ -61,8 +62,12 @@ export function createEventSequence(container, { data, state, theme }) {
     { label: labels.errorLegend, color: theme.color.text, shape: 'triangle' }
   ]);
 
-  const instruction = root.append('p').attr('class', 'event-sequence__instruction').text(labels.instruction);
-  const plot = root.append('div').attr('class', 'event-sequence__plot');
+  // fixed height for both states: the sequence sits above the heatmap, whose column click fills it
+  const frame = root.append('div')
+    .attr('class', 'event-sequence__frame')
+    .style('height', `${computeReservedHeight(MAX_SEQUENCE_ROWS)}px`);
+  const instruction = frame.append('p').attr('class', 'event-sequence__instruction').text(labels.instruction);
+  const plot = frame.append('div').attr('class', 'event-sequence__plot');
   const canvas = plot.append('canvas').attr('class', 'event-sequence__canvas').attr('aria-hidden', 'true');
   const svg = plot.append('svg')
     .attr('class', 'event-sequence__svg')
@@ -282,7 +287,7 @@ export function createEventSequence(container, { data, state, theme }) {
     plot.property('hidden', !hasSelection);
     summary.text(hasSelection ? formatSequenceSummary(selectedRuns.length) : '');
     const shownCount = d3.sum(blocks, (block) => block.rows.length);
-    sampleBar.property('hidden', shownCount === selectedRuns.length);
+    sampleBar.style('visibility', shownCount === selectedRuns.length ? 'hidden' : null);
     sampleNotice.text(formatSampleNotice(shownCount, selectedRuns.length));
     table.update(blocks.flatMap((block) => block.rows.map((row) => row.run)));
     if (!hasSelection || width === 0) {
@@ -290,7 +295,9 @@ export function createEventSequence(container, { data, state, theme }) {
       return;
     }
 
-    layout = computeSequenceLayout(blocks, { width, expandedRunId, categoryCount: meta.categories.length });
+    // the plot reserves a scrollbar gutter, so its inner width is what the rows can use
+    const plotWidth = plot.node().clientWidth || width;
+    layout = computeSequenceLayout(blocks, { width: plotWidth, expandedRunId, categoryCount: meta.categories.length });
     svg.attr('width', layout.width).attr('height', layout.height);
     hitArea.attr('width', layout.width).attr('height', layout.height);
     marks.draw(layout);

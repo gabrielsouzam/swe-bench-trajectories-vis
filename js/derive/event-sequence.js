@@ -111,6 +111,14 @@ function layoutRow(row, top, { expanded, plotLeft, pitch, categoryCount }) {
 }
 
 /**
+ * Height of the tallest collapsed sequence: maxRows rows split into two blocks. The view reserves it
+ * so filling or clearing the selection never moves the views below.
+ */
+export function computeReservedHeight(maxRows) {
+  return AXIS_HEIGHT + 2 * (HEADER_HEIGHT + BLOCK_GAP) + maxRows * ROW_PITCH;
+}
+
+/**
  * Pixel geometry for every row and command. The x scale is shared by all rows: a fixed integer pitch
  * per command, so rectangles keep the same width and a 1 px gap whatever the run length.
  */

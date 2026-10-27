@@ -110,6 +110,27 @@ export const LABELS = {
       failedCommands: 'Com erro'
     }
   },
+  matrix: {
+    ariaLabel: 'Resultado de cada modelo em cada instância. Use as setas para percorrer as instâncias e Enter para selecionar as quatro execuções.',
+    difficultyBand: 'Dificuldade',
+    patchBand: 'Linhas do patch',
+    difficultyLegend: 'Dificuldade:',
+    patchLegend: 'Barra abaixo: linhas do patch de referência, escala log',
+    groupWords: ['nenhum', 'um', 'dois', 'três', 'os quatro resolvem'],
+    tooltip: {
+      repo: 'Repositório',
+      difficulty: 'Dificuldade',
+      refLines: 'Linhas do patch de referência'
+    },
+    outcomes: { resolved: 'resolveu', failed: 'falhou' },
+    table: {
+      caption: 'Instâncias visíveis no mapa, com o resultado de cada modelo',
+      repo: 'Repositório',
+      difficulty: 'Dificuldade',
+      refLines: 'Linhas do patch',
+      modelsResolved: 'Modelos que resolvem'
+    }
+  },
   loadError: 'Não foi possível carregar os dados. Abra a página por um servidor local (python3 -m http.server) em vez de abrir o arquivo diretamente.'
 };
 
@@ -228,4 +249,25 @@ export function formatSampleNotice(shown, total) {
 
 export function formatCommandPosition(position, total) {
   return `${formatCount(position)} de ${formatCount(total)}`;
+}
+
+export function formatMatrixGroup(modelsResolved, count) {
+  return `${LABELS.matrix.groupWords[modelsResolved]} (${formatCount(count)})`;
+}
+
+export function formatMatrixGroupShort(count) {
+  return `(${formatCount(count)})`;
+}
+
+export function formatInstanceCounter(count, total) {
+  const noun = total === 1 ? 'instância' : 'instâncias';
+  return count === total ? `${formatCount(total)} ${noun}` : `${formatCount(count)} de ${formatCount(total)} ${noun}`;
+}
+
+export function formatModelOutcome(resolved) {
+  return resolved ? LABELS.matrix.outcomes.resolved : LABELS.matrix.outcomes.failed;
+}
+
+export function formatMatrixCursor(instanceName, outcomes) {
+  return `${instanceName}: ${outcomes.map(({ model, resolved }) => `${model} ${formatModelOutcome(resolved)}`).join(', ')}.`;
 }

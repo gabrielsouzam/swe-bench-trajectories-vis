@@ -22,3 +22,9 @@ export function clipSelection(selection, runById, filters) {
   }
   return clipped;
 }
+
+// instance-level views (the outcome matrix) filter columns by repo and difficulty only
+export function matchesInstanceFilters(instance, { repo, difficultyGroups }) {
+  return (repo === null || instance.repo === repo)
+    && (difficultyGroups.size === 0 || difficultyGroups.has(instance.difficultyGroup));
+}

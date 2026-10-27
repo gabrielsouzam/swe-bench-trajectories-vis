@@ -442,7 +442,10 @@ table,
   font-variant-numeric: tabular-nums;
 }
 
+/* room for the hidden-edges notice plus one selection notice, so a new selection does not
+   push the views below (the heatmap fills the selection from further down the page) */
 .transition-graph__notices {
+  min-height: calc(2 * var(--font-size-small) * var(--line-height));
   margin: var(--space-1) 0 0;
   padding: 0;
   list-style: none;
@@ -557,8 +560,13 @@ table,
   color: var(--color-text-secondary);
 }
 
-.event-sequence__sample[hidden] {
-  display: none;
+/* the status line keeps its height with or without selection and sample, so nothing below moves */
+.event-sequence__status {
+  flex: 1 1 100%;
+}
+
+.event-sequence__status .view-header__summary {
+  min-height: calc(var(--font-size-small) * var(--line-height));
 }
 
 .event-sequence__resample {
@@ -572,6 +580,7 @@ table,
 }
 
 .event-sequence__instruction {
+  height: 100%;
   padding: var(--space-5) var(--space-4);
   border: 1px dashed var(--color-grid);
   color: var(--color-text-secondary);
@@ -579,7 +588,9 @@ table,
 
 .event-sequence__plot {
   position: relative;
-  overflow-x: auto;
+  height: 100%;
+  overflow: auto;
+  scrollbar-gutter: stable;
 }
 
 .event-sequence__canvas {
@@ -663,6 +674,95 @@ table,
 }
 
 .event-sequence__focus {
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 1.5px;
+}
+
+.outcome-matrix__legends {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+}
+
+.outcome-matrix__legends .legend {
+  gap: var(--space-2) var(--space-3);
+}
+
+.outcome-matrix__legend-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+}
+
+.outcome-matrix__legend-note {
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+}
+
+.outcome-matrix__plot {
+  overflow-x: auto;
+}
+
+.outcome-matrix__svg {
+  display: block;
+}
+
+.outcome-matrix__background,
+.outcome-matrix__hit-area {
+  fill: transparent;
+}
+
+.outcome-matrix__hit-area {
+  cursor: pointer;
+}
+
+.outcome-matrix__passive {
+  pointer-events: none;
+}
+
+/* 2 px columns: antialiasing would blur neighbours into a third color */
+.outcome-matrix__cells rect {
+  shape-rendering: crispEdges;
+}
+
+.outcome-matrix__group-label {
+  fill: var(--color-text);
+  font-size: var(--font-size-label);
+  font-weight: 600;
+}
+
+.outcome-matrix__row-label {
+  fill: var(--color-text);
+  font-size: var(--font-size-label);
+  text-anchor: end;
+  dominant-baseline: middle;
+}
+
+.outcome-matrix__band-label {
+  fill: var(--color-text-secondary);
+}
+
+.outcome-matrix__row-label.is-dimmed {
+  fill: var(--color-axis);
+}
+
+.outcome-matrix__axis .domain,
+.outcome-matrix__axis .tick line {
+  stroke: var(--color-axis);
+}
+
+.outcome-matrix__axis .tick text {
+  fill: var(--color-text-secondary);
+  font-size: var(--font-size-label);
+  font-family: var(--font-family);
+}
+
+.outcome-matrix__outline {
   fill: none;
   stroke: var(--color-text);
   stroke-width: 1.5px;

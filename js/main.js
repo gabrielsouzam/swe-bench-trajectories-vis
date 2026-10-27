@@ -6,6 +6,7 @@ import { createFilterBar } from './components/filter-bar.js';
 import { createParallelCoordinates } from './views/parallel-coordinates.js';
 import { createTransitionGraph } from './views/transition-graph.js';
 import { createEventSequence } from './views/event-sequence.js';
+import { createOutcomeMatrix } from './views/outcome-matrix.js';
 
 function showLoadError(error) {
   console.error(error);
@@ -31,7 +32,8 @@ async function start() {
     createFilterBar(document.querySelector('#filter-bar'), context),
     createParallelCoordinates(document.querySelector('#view-parallel'), context),
     createTransitionGraph(document.querySelector('#view-transitions'), context),
-    createEventSequence(document.querySelector('#view-sequence'), context)
+    createEventSequence(document.querySelector('#view-sequence'), context),
+    createOutcomeMatrix(document.querySelector('#view-heatmap'), context)
   ];
 
   state.subscribe((currentState, changedKeys) => {
