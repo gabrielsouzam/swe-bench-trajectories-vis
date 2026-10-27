@@ -1,7 +1,9 @@
 import { loadData } from './data.js';
 import { createState } from './state.js';
 import { LABELS } from './labels.js';
+import { readTheme } from './theme.js';
 import { createFilterBar } from './components/filter-bar.js';
+import { createParallelCoordinates } from './views/parallel-coordinates.js';
 
 function showLoadError(error) {
   console.error(error);
@@ -20,8 +22,12 @@ async function start() {
     difficultyGroupIds: data.meta.difficultyGroups.map((group) => group.id)
   });
 
+  const theme = readTheme();
+  const context = { data, state, theme };
+
   const views = [
-    createFilterBar(document.querySelector('#filter-bar'), { data, state })
+    createFilterBar(document.querySelector('#filter-bar'), context),
+    createParallelCoordinates(document.querySelector('#view-parallel'), context)
   ];
 
   state.subscribe((currentState, changedKeys) => {

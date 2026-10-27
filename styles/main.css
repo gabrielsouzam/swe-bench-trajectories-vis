@@ -35,6 +35,14 @@ table,
   outline-offset: 2px;
 }
 
+/* SVG text over dense marks: a surface-colored stroke painted behind the fill keeps it legible */
+.text-halo {
+  paint-order: stroke;
+  stroke: var(--color-surface);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -196,8 +204,188 @@ table,
 }
 
 .view {
+  min-width: 0;
+}
+
+.view:empty {
   min-height: 160px;
   border: 1px dashed var(--color-grid);
+}
+
+.view-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  margin-bottom: var(--space-3);
+}
+
+.view-header__summary {
+  font-size: var(--font-size-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+}
+
+.legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.legend__swatch--square {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.legend__swatch--line {
+  width: 18px;
+  height: var(--mark-line-width);
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 20;
+  max-width: 320px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-axis);
+  border-radius: var(--radius);
+  font-size: var(--font-size-label);
+  pointer-events: none;
+}
+
+.tooltip__title {
+  font-weight: 600;
+  margin-bottom: var(--space-1);
+}
+
+.tooltip__rows {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 2px var(--space-3);
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.tooltip__rows dt {
+  color: var(--color-text-secondary);
+}
+
+.tooltip__rows dd {
+  margin: 0;
+  text-align: right;
+}
+
+.table-view {
+  margin-top: var(--space-3);
+}
+
+.table-view__toggle {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-axis);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--font-size-small);
+  cursor: pointer;
+}
+
+.table-view__panel {
+  max-height: 420px;
+  margin-top: var(--space-2);
+  overflow: auto;
+  border: 1px solid var(--color-grid);
+}
+
+.table-view__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-label);
+}
+
+.table-view__table caption {
+  padding: var(--space-2);
+  text-align: left;
+  color: var(--color-text-secondary);
+}
+
+.table-view__table th,
+.table-view__table td {
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 1px solid var(--color-grid);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table-view__table th {
+  position: sticky;
+  top: 0;
+  background: var(--color-surface);
+}
+
+.table-view__table .table-view__cell--numeric {
+  text-align: right;
+}
+
+.parallel-coordinates__plot {
+  position: relative;
+}
+
+.parallel-coordinates__plot canvas,
+.parallel-coordinates__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.parallel-coordinates__hit-area {
+  fill: transparent;
+}
+
+.parallel-coordinates__axis .domain,
+.parallel-coordinates__axis .tick line {
+  stroke: var(--color-axis);
+}
+
+.parallel-coordinates__axis .tick text {
+  fill: var(--color-text-secondary);
+  font-size: var(--font-size-label);
+  font-family: var(--font-family);
+}
+
+.parallel-coordinates__title {
+  fill: var(--color-text);
+  font-size: var(--font-size-label);
+  font-weight: 600;
+  text-anchor: middle;
+  cursor: grab;
+  user-select: none;
+}
+
+.parallel-coordinates__axis.is-dragging .parallel-coordinates__title {
+  cursor: grabbing;
+}
+
+.parallel-coordinates__title:focus-visible {
+  outline: 2px solid var(--color-text);
+}
+
+.parallel-coordinates__brush .selection {
+  fill: var(--color-text);
+  fill-opacity: 0.08;
+  stroke: var(--color-text);
 }
 
 .method {
