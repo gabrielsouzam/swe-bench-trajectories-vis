@@ -1,0 +1,51 @@
+/* Palettes validated for protanopia and deuteranopia (visual-spec.md, "Paletas").
+   Result and stage colors must never share a view. Fixed light theme. */
+:root {
+  --color-resolved: #2a78d6;
+  --color-failed: #eb6834;
+
+  --color-stage-exploration: #6250d6;
+  --color-stage-modification: #eda100;
+  --color-stage-verification: #008300;
+  --color-stage-submission: #e87ba4;
+  --color-stage-other: #c3c2b7;
+
+  --color-diff-resolved-strong: #115caf;
+  --color-diff-resolved: #4781cc;
+  --color-diff-neutral: #bdbbb4;
+  --color-diff-failed: #c0623f;
+  --color-diff-failed-strong: #9f3600;
+
+  --color-text: #0b0b0b;
+  --color-text-secondary: #52514e;
+  --color-axis: #898781;
+  --color-grid: #e1e0d9;
+  --color-surface: #fcfcfb;
+  --color-on-text: #ffffff;
+
+  --color-difficulty-0: #a8a69f;
+  --color-difficulty-1: #6e6c66;
+  --color-difficulty-2: #3a3936;
+
+  --font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-size-label: 12px;
+  --font-size-body: 16px;
+  --font-size-small: 14px;
+  --font-size-h1: 32px;
+  --font-size-h2: 22px;
+  --line-height: 1.5;
+
+  --mark-line-width: 2px;
+  --mark-point-size: 8px;
+  --mark-gap: 2px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 48px;
+
+  --page-max-width: 1200px;
+  --radius: 4px;
+}

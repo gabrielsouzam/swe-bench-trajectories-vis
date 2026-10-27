@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Além da taxa de resolução</title>
+    <meta name="description" content="O que as trajetórias de agentes de codificação revelam no SWE-bench Verified: quatro modelos, o mesmo agente, 500 instâncias.">
+    <link rel="stylesheet" href="styles/tokens.css">
+    <link rel="stylesheet" href="styles/main.css">
+    <script src="lib/d3.v7.9.0.min.js"></script>
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <div class="page">
+      <header id="intro" class="intro">
+        <h1 class="intro__title">Além da taxa de resolução: o que as trajetórias de agentes de codificação revelam no SWE-bench Verified</h1>
+        <p class="intro__lead">O SWE-bench Verified reúne 500 problemas reais de repositórios Python, revisados por pessoas; aqui, quatro modelos rodam o mesmo agente (mini-SWE-agent 2.0.0) em todos eles, e cada execução é cruzada com os comandos que o agente executou.</p>
+        <div id="intro-examples" class="intro__examples"></div>
+      </header>
+
+      <nav id="filter-bar" class="filter-bar"></nav>
+
+      <main>
+        <section id="p1" class="section" aria-labelledby="p1-title">
+          <h2 id="p1-title" class="section__title">Quais modelos resolvem mais, em quais repositórios e a que custo?</h2>
+          <p class="section__finding">[achado a escrever]</p>
+          <div class="view-grid view-grid--split">
+            <div id="view-repo-bars" class="view" role="figure" aria-label="Taxa de resolução por repositório e modelo"></div>
+            <div class="view-stack">
+              <div id="view-model-cost" class="view" role="figure" aria-label="Custo total por modelo"></div>
+              <div id="view-model-steps" class="view" role="figure" aria-label="Mediana de passos por modelo"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="p2" class="section" aria-labelledby="p2-title">
+          <h2 id="p2-title" class="section__title">Execuções que resolvem se comportam de forma diferente das que falham?</h2>
+          <p class="section__finding">[achado a escrever]</p>
+          <div class="view-grid">
+            <div id="view-scatter" class="view" role="figure" aria-label="Passos e comandos com erro por execução, um painel por modelo"></div>
+            <div id="view-parallel" class="view" role="figure" aria-label="Coordenadas paralelas dos atributos de cada execução"></div>
+          </div>
+        </section>
+
+        <section id="p3" class="section" aria-labelledby="p3-title">
+          <h2 id="p3-title" class="section__title">Quantos passos cada modelo precisa para chegar à sua taxa final?</h2>
+          <p class="section__finding">[achado a escrever]</p>
+          <div class="view-grid">
+            <div id="view-step-limit" class="view" role="figure" aria-label="Taxa de resolução sob limite de passos"></div>
+          </div>
+        </section>
+
+        <section id="p4" class="section" aria-labelledby="p4-title">
+          <h2 id="p4-title" class="section__title">Que sequências de comandos separam as execuções que resolvem das que falham?</h2>
+          <p class="section__finding">[achado a escrever]</p>
+          <div class="view-grid">
+            <div id="view-transitions" class="view" role="figure" aria-label="Grafo de transições entre categorias de comando"></div>
+            <div id="view-sequence" class="view" role="figure" aria-label="Sequência de comandos das execuções selecionadas"></div>
+          </div>
+        </section>
+
+        <section id="p5" class="section" aria-labelledby="p5-title">
+          <h2 id="p5-title" class="section__title">Os modelos falham nas mesmas instâncias?</h2>
+          <p class="section__finding">[achado a escrever]</p>
+          <div class="view-grid">
+            <div id="view-heatmap" class="view" role="figure" aria-label="Resultado de cada modelo em cada instância"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer id="method" class="method" aria-labelledby="method-title">
+        <h2 id="method-title" class="method__title">Método e limitações</h2>
+        <p>[método e limitações a escrever]</p>
+        <p>Fontes: [a escrever]. Código: [link do repositório].</p>
+        <p>Gabriel de Souza Mendes · MDCC/UFC</p>
+      </footer>
+    </div>
+  </body>
+</html>
