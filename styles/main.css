@@ -408,6 +408,133 @@ table,
   color: var(--color-text);
 }
 
+.transition-graph__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  margin-bottom: var(--space-3);
+  font-size: var(--font-size-small);
+}
+
+.transition-graph__threshold {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-secondary);
+}
+
+.transition-graph__threshold-value {
+  min-width: 4ch;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.transition-graph__notices {
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+}
+
+.transition-graph__legends {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+  margin-bottom: var(--space-3);
+}
+
+.transition-graph__legends .legend {
+  gap: var(--space-2) var(--space-3);
+}
+
+.transition-graph__class-legend {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+}
+
+.transition-graph__width-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+}
+
+.transition-graph__width-legend text {
+  fill: var(--color-text-secondary);
+  font-size: var(--font-size-label);
+}
+
+.transition-graph__svg {
+  display: block;
+}
+
+.transition-graph__background {
+  fill: transparent;
+}
+
+.transition-graph__stage-title {
+  fill: var(--color-text-secondary);
+  font-size: var(--font-size-label);
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.transition-graph__stage-title--band {
+  text-anchor: start;
+  dominant-baseline: middle;
+}
+
+.transition-graph__edge {
+  cursor: pointer;
+  outline: none;
+}
+
+.transition-graph__edge-line {
+  fill: none;
+}
+
+.transition-graph__edge-outline {
+  fill: none;
+  stroke: var(--color-text);
+  visibility: hidden;
+}
+
+.transition-graph__edge-hit {
+  fill: none;
+  stroke: transparent;
+}
+
+.transition-graph__edge:hover .transition-graph__edge-outline,
+.transition-graph__edge:focus-visible .transition-graph__edge-outline {
+  visibility: visible;
+}
+
+.transition-graph__edge:hover .transition-graph__edge-arrow,
+.transition-graph__edge:focus-visible .transition-graph__edge-arrow {
+  stroke: var(--color-text);
+  stroke-width: 1.5px;
+}
+
+.transition-graph__node rect {
+  fill: var(--color-surface);
+  stroke: var(--color-axis);
+  rx: 6px;
+}
+
+.transition-graph__node text {
+  fill: var(--color-text);
+  font-size: var(--font-size-label);
+  text-anchor: middle;
+}
+
 /* Breakpoint is literal: custom properties are not allowed in media queries. */
 @media (max-width: 900px) {
   .view-grid--split {

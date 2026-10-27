@@ -7,6 +7,7 @@ const ptBR = d3.formatLocale({
 
 const formatInteger = ptBR.format(',d');
 const formatOneDecimal = ptBR.format(',.1f');
+const formatTwoDecimals = ptBR.format(',.2f');
 
 export const LABELS = {
   filterBar: {
@@ -44,6 +45,49 @@ export const LABELS = {
     tableCaption: 'Execuções filtradas com os valores de cada eixo das coordenadas paralelas',
     noRuns: 'Nenhuma execução passa pelos filtros atuais.'
   },
+  transitions: {
+    nodes: { start: 'Início', end: 'Fim' },
+    modelSelector: 'Modelo do grafo',
+    threshold: 'Mostrar transições com pelo menos',
+    thresholdAria: 'Participação mínima de uma transição para aparecer no grafo',
+    singleResult: 'O conjunto só tem execuções com um resultado; as cores de diferença foram desligadas.',
+    noRuns: 'Nenhuma execução deste modelo passa pelos filtros atuais.',
+    edgeAria: 'Selecionar execuções com esta transição',
+    tooltip: {
+      resolvedShare: 'Nas que resolveram',
+      failedShare: 'Nas que falharam',
+      difference: 'Diferença',
+      meanPerRun: 'Média por execução',
+      count: 'Ocorrências',
+      notAvailable: '—'
+    },
+    classes: {
+      resolvedStrong: 'mais nas que resolveram, ≥ 1 p.p.',
+      resolved: 'mais nas que resolveram, 0,25 a 1 p.p.',
+      neutral: 'diferença menor que 0,25 p.p.',
+      failed: 'mais nas que falharam, 0,25 a 1 p.p.',
+      failedStrong: 'mais nas que falharam, ≥ 1 p.p.'
+    },
+    classLegend: 'Diferença (resolveram − falharam):',
+    classesShort: {
+      resolvedStrong: '≥ +1 p.p.',
+      resolved: '+0,25 a +1',
+      neutral: 'menos de ±0,25',
+      failed: '−0,25 a −1',
+      failedStrong: '≤ −1 p.p.'
+    },
+    widthLegend: 'Espessura: média por execução',
+    table: {
+      caption: 'Transições visíveis no grafo, com a participação em cada resultado',
+      from: 'De',
+      to: 'Para',
+      meanPerRun: 'Média por execução',
+      resolvedShare: '% nas que resolveram',
+      failedShare: '% nas que falharam',
+      difference: 'Diferença (p.p.)',
+      colorClass: 'Classe'
+    }
+  },
   loadError: 'Não foi possível carregar os dados. Abra a página por um servidor local (python3 -m http.server) em vez de abrir o arquivo diretamente.'
 };
 
@@ -60,6 +104,19 @@ export function formatCount(value) {
 
 export function formatPercent(fraction) {
   return `${formatOneDecimal(fraction * 100)}%`;
+}
+
+export function formatPercentRounded(fraction) {
+  return `${formatInteger(Math.round(fraction * 100))}%`;
+}
+
+export function formatDecimal(value) {
+  return formatTwoDecimals(value);
+}
+
+export function formatPoints(points) {
+  const sign = points > 0 ? '+' : points < 0 ? '−' : '';
+  return `${sign}${formatTwoDecimals(Math.abs(points))} p.p.`;
 }
 
 export function formatRunCounter(count, total) {
@@ -92,4 +149,30 @@ export function formatSelectionHint({ filteredCount, filteredRate }) {
   }
   return `Arraste sobre um eixo para selecionar. ${formatPercent(filteredRate)} das `
     + `${formatCount(filteredCount)} execuções filtradas resolveram.`;
+}
+
+export function formatEdgeTitle(fromLabel, toLabel) {
+  return `${fromLabel} → ${toLabel}`;
+}
+
+export function formatHiddenEdges(hiddenCount, threshold) {
+  if (hiddenCount === 0) {
+    return 'Todas as transições aparecem.';
+  }
+  const noun = hiddenCount === 1 ? 'transição abaixo' : 'transições abaixo';
+  const verb = hiddenCount === 1 ? 'não aparece' : 'não aparecem';
+  return `${formatCount(hiddenCount)} ${noun} de ${formatPercent(threshold)} ${verb}.`;
+}
+
+export function formatGraphBase({ count, resolved, failed, modelLabel, fromSelection }) {
+  const runs = count === 1 ? 'execução' : 'execuções';
+  const scope = fromSelection ? `nas ${formatCount(count)} ${runs} selecionadas` : `em ${formatCount(count)} ${runs}`;
+  const resolvedVerb = resolved === 1 ? 'resolveu' : 'resolveram';
+  const failedVerb = failed === 1 ? 'falhou' : 'falharam';
+  return `Baseado ${scope} de ${modelLabel}: ${formatCount(resolved)} ${resolvedVerb}, `
+    + `${formatCount(failed)} ${failedVerb}.`;
+}
+
+export function formatSelectionMissesModel(modelLabel) {
+  return `Nenhuma execução selecionada é de ${modelLabel}; o grafo mostra todas as filtradas.`;
 }

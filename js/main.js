@@ -4,6 +4,7 @@ import { LABELS } from './labels.js';
 import { readTheme } from './theme.js';
 import { createFilterBar } from './components/filter-bar.js';
 import { createParallelCoordinates } from './views/parallel-coordinates.js';
+import { createTransitionGraph } from './views/transition-graph.js';
 
 function showLoadError(error) {
   console.error(error);
@@ -27,7 +28,8 @@ async function start() {
 
   const views = [
     createFilterBar(document.querySelector('#filter-bar'), context),
-    createParallelCoordinates(document.querySelector('#view-parallel'), context)
+    createParallelCoordinates(document.querySelector('#view-parallel'), context),
+    createTransitionGraph(document.querySelector('#view-transitions'), context)
   ];
 
   state.subscribe((currentState, changedKeys) => {
