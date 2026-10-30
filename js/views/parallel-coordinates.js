@@ -35,7 +35,7 @@ function setupCanvas(selection, width) {
 }
 
 /**
- * One line per filtered run across seven axes. Reads filters, selection and focus;
+ * One line per filtered run across eight axes. Reads filters, selection and focus;
  * writes selection (axis brushes, intersected) and focus (hover).
  */
 export function createParallelCoordinates(container, { data, state, theme }) {

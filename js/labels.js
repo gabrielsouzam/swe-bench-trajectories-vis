@@ -38,6 +38,7 @@ export const LABELS = {
       steps: 'Passos',
       failedCommands: 'Comandos com erro',
       edit: 'Edições do código',
+      execute: 'Rodar código',
       test: 'Testes',
       environment: 'Comandos de ambiente',
       patchLines: 'Linhas do patch'

@@ -13,6 +13,7 @@ const BAND_SPREAD = 0.8;
 export function createParallelAxes(meta) {
   const categoryIndex = (id) => meta.categories.findIndex((category) => category.id === id);
   const editIndex = categoryIndex('edit');
+  const executeIndex = categoryIndex('execute');
   const testIndex = categoryIndex('test');
   const environmentIndex = categoryIndex('environment');
 
@@ -21,6 +22,7 @@ export function createParallelAxes(meta) {
     { id: 'steps', kind: 'log', value: (run) => run.steps },
     { id: 'failedCommands', kind: 'log', value: (run) => run.failedCommands },
     { id: 'edit', kind: 'log', value: (run) => run.categoryCounts[editIndex] },
+    { id: 'execute', kind: 'log', value: (run) => run.categoryCounts[executeIndex] },
     { id: 'test', kind: 'log', value: (run) => run.categoryCounts[testIndex] },
     { id: 'environment', kind: 'log', value: (run) => run.categoryCounts[environmentIndex] },
     { id: 'patchLines', kind: 'log', value: (run) => run.patchLines }
