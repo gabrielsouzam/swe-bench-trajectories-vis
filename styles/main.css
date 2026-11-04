@@ -35,6 +35,12 @@ table,
   outline-offset: 2px;
 }
 
+/* Chrome rings focusable SVG elements on any :focus, so a mouse click would draw it around a whole chart */
+svg:focus:not(:focus-visible),
+svg [tabindex]:focus:not(:focus-visible) {
+  outline: none;
+}
+
 /* SVG text over dense marks: a surface-colored stroke painted behind the fill keeps it legible */
 .text-halo {
   paint-order: stroke;
