@@ -266,6 +266,24 @@ svg [tabindex]:focus:not(:focus-visible) {
   height: var(--mark-line-width);
 }
 
+.legend__swatch--circle {
+  width: var(--mark-point-size);
+  height: var(--mark-point-size);
+  border-radius: 50%;
+}
+
+.legend__swatch--plus,
+.legend__swatch--cross {
+  width: 12px;
+  height: 12px;
+  clip-path: polygon(40% 0, 60% 0, 60% 40%, 100% 40%, 100% 60%, 60% 60%, 60% 100%, 40% 100%,
+    40% 60%, 0 60%, 0 40%, 40% 40%);
+}
+
+.legend__swatch--cross {
+  transform: rotate(45deg);
+}
+
 .legend__swatch--tick {
   width: var(--mark-line-width);
   height: calc(var(--line-height) * 1em);
@@ -877,10 +895,107 @@ svg [tabindex]:focus:not(:focus-visible) {
   font-weight: 600;
 }
 
+.scatter-plot__panels {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.scatter-plot__svg {
+  display: block;
+  overflow: visible;
+}
+
+.scatter-plot__title {
+  fill: var(--color-text);
+  font-size: var(--font-size-label);
+  font-weight: 600;
+}
+
+.scatter-plot__title.is-inactive {
+  fill: var(--color-axis);
+}
+
+.scatter-plot__frame {
+  fill: none;
+  stroke: var(--color-grid);
+}
+
+.scatter-plot__axis .domain,
+.scatter-plot__axis .tick line {
+  stroke: var(--color-axis);
+}
+
+.scatter-plot__axis .tick text {
+  fill: var(--color-text-secondary);
+  font-size: var(--font-size-label);
+  font-family: var(--font-family);
+  font-variant-numeric: tabular-nums;
+}
+
+.scatter-plot__axis-title {
+  fill: var(--color-text-secondary);
+  font-size: var(--font-size-label);
+}
+
+.scatter-plot__point {
+  stroke-width: 1px;
+}
+
+.scatter-plot__median path {
+  fill: none;
+  stroke-linecap: square;
+}
+
+.scatter-plot__median-halo {
+  stroke-width: 6px;
+}
+
+.scatter-plot__median-outline {
+  stroke-width: 4px;
+}
+
+.scatter-plot__median-fill {
+  stroke-width: var(--mark-line-width);
+}
+
+.scatter-plot__focus-halo {
+  stroke-width: 4px;
+  pointer-events: none;
+}
+
+.scatter-plot__focus {
+  stroke-width: var(--mark-line-width);
+  pointer-events: none;
+}
+
+.scatter-plot__message {
+  fill: var(--color-text-secondary);
+  font-size: var(--font-size-small);
+}
+
+.scatter-plot__brush .selection {
+  fill: var(--color-text);
+  fill-opacity: 0.08;
+  stroke: var(--color-text);
+}
+
+.scatter-plot__medians {
+  margin: var(--space-1) 0 0;
+  min-height: calc(var(--line-height) * var(--font-size-label) * 2);
+  font-size: var(--font-size-label);
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
 /* Breakpoint is literal: custom properties are not allowed in media queries. */
 @media (max-width: 900px) {
   .view-grid--split {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .scatter-plot__panels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .filter-bar__counter {

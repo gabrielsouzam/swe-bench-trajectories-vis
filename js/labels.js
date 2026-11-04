@@ -86,7 +86,37 @@ export const LABELS = {
       patchLines: 'Linhas do patch'
     },
     tableCaption: 'Execuções filtradas com os valores de cada eixo das coordenadas paralelas',
+    dragHint: 'Arraste sobre um eixo para selecionar.',
     noRuns: 'Nenhuma execução passa pelos filtros atuais.'
+  },
+  scatter: {
+    dragHint: 'Arraste um retângulo num painel para selecionar.',
+    noRuns: 'Nenhuma execução passa pelos filtros atuais.',
+    panel: {
+      outOfFilter: 'Modelo fora do filtro',
+      noRuns: 'Nenhuma execução passa pelos filtros'
+    },
+    axes: {
+      steps: 'Passos (escala log)',
+      failedCommands: 'Comandos com erro'
+    },
+    legend: {
+      medianResolved: 'Mediana das que resolveram',
+      medianFailed: 'Mediana das que falharam'
+    },
+    tooltip: {
+      steps: 'Passos',
+      commands: 'Comandos',
+      failedCommands: 'Comandos com erro',
+      difficulty: 'Dificuldade'
+    },
+    table: {
+      caption: 'Execuções filtradas com passos, comandos e comandos com erro',
+      steps: 'Passos',
+      commands: 'Comandos',
+      failedCommands: 'Comandos com erro',
+      difficulty: 'Dificuldade'
+    }
   },
   transitions: {
     nodes: { start: 'Início', end: 'Fim' },
@@ -291,11 +321,11 @@ export function formatSelectionSummary({ selectedCount, selectedResolved, select
     + `contra ${formatPercent(filteredRate)} no conjunto filtrado`;
 }
 
-export function formatSelectionHint({ filteredCount, filteredRate }) {
+export function formatSelectionHint({ filteredCount, filteredRate }, { dragHint, noRuns }) {
   if (filteredCount === 0) {
-    return LABELS.parallel.noRuns;
+    return noRuns;
   }
-  return `Arraste sobre um eixo para selecionar. ${formatPercent(filteredRate)} das `
+  return `${dragHint} ${formatPercent(filteredRate)} das `
     + `${formatCount(filteredCount)} execuções filtradas resolveram.`;
 }
 
@@ -375,4 +405,15 @@ export function formatModelOutcome(resolved) {
 
 export function formatMatrixCursor(instanceName, outcomes) {
   return `${instanceName}: ${outcomes.map(({ model, resolved }) => `${model} ${formatModelOutcome(resolved)}`).join(', ')}.`;
+}
+
+function formatOutcomeMedian(word, outcome) {
+  if (outcome === null) {
+    return `nenhuma ${word}`;
+  }
+  return `${word} ${formatMedian(outcome.steps)} passos, ${formatMedian(outcome.failedCommands)} com erro`;
+}
+
+export function formatScatterMedians({ resolved, failed }) {
+  return `Medianas: ${formatOutcomeMedian('resolveu', resolved)} · ${formatOutcomeMedian('falhou', failed)}`;
 }

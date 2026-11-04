@@ -180,7 +180,7 @@ export function createParallelCoordinates(container, { data, state, theme }) {
 
   function renderSummary() {
     const stats = summarizeSelection(visibleRuns, currentState.selection);
-    summary.text(stats.selectedCount > 0 ? formatSelectionSummary(stats) : formatSelectionHint(stats));
+    summary.text(stats.selectedCount > 0 ? formatSelectionSummary(stats) : formatSelectionHint(stats, LABELS.parallel));
   }
 
   function dispatchBrushSelection() {

@@ -1,5 +1,6 @@
 /**
- * items: [{ label, color, shape }] with shape 'line', 'square', 'triangle' or 'tick' (a vertical stroke).
+ * items: [{ label, color, shape }] with shape 'line', 'square', 'triangle', 'circle',
+ * 'tick' (a vertical stroke), 'plus' or 'cross' (a plus turned 45°).
  */
 export function createLegend(container, items) {
   const list = d3.select(container)
