@@ -272,6 +272,13 @@ svg [tabindex]:focus:not(:focus-visible) {
   border-radius: 50%;
 }
 
+.legend__swatch--ring {
+  width: var(--mark-point-size);
+  height: var(--mark-point-size);
+  border: var(--mark-line-width) solid var(--color-axis);
+  border-radius: 50%;
+}
+
 .legend__swatch--plus,
 .legend__swatch--cross {
   width: 12px;
@@ -1002,4 +1009,109 @@ svg [tabindex]:focus:not(:focus-visible) {
     margin-left: 0;
     width: 100%;
   }
+}
+
+.step-limit__controls {
+  margin-bottom: var(--space-3);
+  font-size: var(--font-size-small);
+}
+
+.step-limit__k95-summary {
+  margin-bottom: var(--space-3);
+}
+
+.step-limit__svg {
+  display: block;
+  overflow: visible;
+}
+
+/* the drawn outline marks the keyboard cursor; the group outline would wrap the whole chart */
+.step-limit__plot:focus-visible,
+.step-limit__labels:focus-visible {
+  outline: none;
+}
+
+.step-limit__overlay {
+  fill: transparent;
+}
+
+.step-limit__line,
+.step-limit__hit {
+  fill: none;
+  stroke-linejoin: round;
+}
+
+.step-limit__lines,
+.step-limit__ruler {
+  pointer-events: none;
+}
+
+.step-limit__hit {
+  stroke: transparent;
+  cursor: pointer;
+}
+
+.step-limit__marker {
+  cursor: pointer;
+}
+
+.step-limit__ruler {
+  stroke-width: 1px;
+  shape-rendering: crispEdges;
+}
+
+.step-limit__k95-number,
+.step-limit__end-label {
+  fill: var(--color-text-secondary);
+  font-size: var(--font-size-label);
+  font-variant-numeric: tabular-nums;
+  dominant-baseline: middle;
+}
+
+.step-limit__k95-number {
+  text-anchor: end;
+}
+
+.step-limit__end-label {
+  cursor: pointer;
+}
+
+.step-limit__marker.is-active .step-limit__k95-number,
+.step-limit__end-label.is-active {
+  fill: var(--color-text);
+  font-weight: 600;
+}
+
+.step-limit__axis .domain {
+  stroke: var(--color-axis);
+}
+
+.step-limit__axis .tick line {
+  stroke: var(--color-axis);
+}
+
+.step-limit__axis .tick text {
+  fill: var(--color-text-secondary);
+  font-size: var(--font-size-label);
+  font-family: var(--font-family);
+  font-variant-numeric: tabular-nums;
+}
+
+.step-limit__axis-title {
+  fill: var(--color-text-secondary);
+  font-size: var(--font-size-label);
+  text-anchor: middle;
+}
+
+.step-limit__outline {
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 1.5px;
+  pointer-events: none;
+}
+
+.step-limit__note {
+  margin-top: var(--space-3);
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
 }

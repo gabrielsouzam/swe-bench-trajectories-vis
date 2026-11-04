@@ -204,6 +204,45 @@ export const LABELS = {
       modelsResolved: 'Modelos que resolvem'
     }
   },
+  stepLimit: {
+    ariaLabel: 'Taxa de resolução sob um limite de passos ou comandos, uma linha por modelo. Use as setas '
+      + 'para a esquerda e para a direita para mover o limite, com Shift para andar de 10 em 10.',
+    labelsAriaLabel: 'Modelos. Use as setas para cima e para baixo para percorrer os modelos e Enter para filtrar.',
+    hint: 'Passe o mouse para ler as quatro taxas em cada limite. Clique numa linha ou no nome para filtrar o modelo.',
+    measureGroup: 'Contar o limite em',
+    measures: { steps: 'Passos', commands: 'Comandos' },
+    units: { steps: ['passo', 'passos'], commands: ['comando', 'comandos'] },
+    axis: {
+      x: { steps: 'Limite de passos (k)', commands: 'Limite de comandos (k)' },
+      y: 'Taxa de resolução'
+    },
+    legend: {
+      end: 'Fim da linha: maior valor observado do modelo',
+      k95: '95% da taxa final (número: o limite k)'
+    },
+    k95Prefix: '95% da taxa final: ',
+    noRuns: 'Nenhuma instância passa pelos filtros de repositório e dificuldade atuais.',
+    note: 'Supomos que execuções mais curtas que o limite não mudariam e que as mais longas seriam '
+      + 'interrompidas sem resolver.',
+    tooltip: {
+      k95: '95% da taxa final',
+      k90: '90% da taxa final',
+      finalRate: 'Taxa final',
+      maxObserved: 'Maior valor observado'
+    },
+    table: {
+      caption: {
+        steps: 'Taxa de resolução sob limite de passos, por modelo',
+        commands: 'Taxa de resolução sob limite de comandos, por modelo'
+      },
+      instances: 'Instâncias',
+      finalRate: 'Taxa final',
+      maxObserved: 'Maior valor observado',
+      k90: 'Limite para 90% da taxa final',
+      k95: 'Limite para 95% da taxa final',
+      highlighted: 'Em destaque'
+    }
+  },
   loadError: 'Não foi possível carregar os dados. Abra a página por um servidor local (python3 -m http.server) em vez de abrir o arquivo diretamente.'
 };
 
@@ -416,4 +455,47 @@ function formatOutcomeMedian(word, outcome) {
 
 export function formatScatterMedians({ resolved, failed }) {
   return `Medianas: ${formatOutcomeMedian('resolveu', resolved)} · ${formatOutcomeMedian('falhou', failed)}`;
+}
+
+export function formatLimitCount(k, measure) {
+  const [singular, plural] = LABELS.stepLimit.units[measure];
+  return `${formatCount(k)} ${k === 1 ? singular : plural}`;
+}
+
+export function formatEndLabel(modelLabel, finalRate) {
+  return `${modelLabel} ${formatPercent(finalRate)}`;
+}
+
+export function formatK95Sentence(k, measure) {
+  return `95% da taxa final em ${formatLimitCount(k, measure)}`;
+}
+
+// the unit is written once, in the first item: "Opus em 56 passos", then "DeepSeek em 132"
+export function formatK95SummaryItems(items, measure) {
+  return items.map(({ shortLabel, k95 }, index) => (index === 0
+    ? `${shortLabel} em ${formatLimitCount(k95, measure)}`
+    : `${shortLabel} em ${formatCount(k95)}`));
+}
+
+export function formatLimitTitle(k, measure) {
+  return `Limite de ${formatLimitCount(k, measure)}`;
+}
+
+export function formatLimitWithRate(k, measure, rate) {
+  return `${formatLimitCount(k, measure)} (${formatPercent(rate)})`;
+}
+
+export function formatStepLimitCursor(k, measure, entries) {
+  const rates = entries.map(({ shortLabel, rate }) => `${shortLabel} ${formatPercent(rate)}`).join(', ');
+  return `${formatLimitTitle(k, measure)}: ${rates}.`;
+}
+
+export function formatStepLimitLabelCursor({ modelLabel, curve, measure, isFiltered }) {
+  const action = isFiltered ? 'Enter remove o filtro' : 'Enter filtra este modelo';
+  return `${modelLabel}: taxa final ${formatPercent(curve.finalRate)}, maior valor observado `
+    + `${formatLimitCount(curve.maxObserved, measure)}, ${formatK95Sentence(curve.k95, measure)}. ${action}.`;
+}
+
+export function formatRateAtLimitHeader(k) {
+  return `Taxa com k = ${formatCount(k)}`;
 }

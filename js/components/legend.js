@@ -1,5 +1,5 @@
 /**
- * items: [{ label, color, shape }] with shape 'line', 'square', 'triangle', 'circle',
+ * items: [{ label, color, shape }] with shape 'line', 'square', 'triangle', 'circle', 'ring' (an open circle),
  * 'tick' (a vertical stroke), 'plus' or 'cross' (a plus turned 45°).
  */
 export function createLegend(container, items) {

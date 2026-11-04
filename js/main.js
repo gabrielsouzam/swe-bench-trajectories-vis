@@ -7,6 +7,7 @@ import { createRepoBars } from './views/repo-bars.js';
 import { createModelCostBars, createModelStepsBars } from './views/model-bars.js';
 import { createScatterPlot } from './views/scatter-plot.js';
 import { createParallelCoordinates } from './views/parallel-coordinates.js';
+import { createStepLimit } from './views/step-limit.js';
 import { createTransitionGraph } from './views/transition-graph.js';
 import { createEventSequence } from './views/event-sequence.js';
 import { createOutcomeMatrix } from './views/outcome-matrix.js';
@@ -38,6 +39,7 @@ async function start() {
     createModelStepsBars(document.querySelector('#view-model-steps'), context),
     createScatterPlot(document.querySelector('#view-scatter'), context),
     createParallelCoordinates(document.querySelector('#view-parallel'), context),
+    createStepLimit(document.querySelector('#view-step-limit'), context),
     createTransitionGraph(document.querySelector('#view-transitions'), context),
     createEventSequence(document.querySelector('#view-sequence'), context),
     createOutcomeMatrix(document.querySelector('#view-heatmap'), context)
