@@ -47,6 +47,17 @@ export function reduce(state, action, runById) {
       return applyFilterChange(state, { models: toggleInSet(state.models, action.model) }, runById);
     case 'setModels':
       return applyFilterChange(state, { models: new Set(action.models) }, runById);
+    case 'setModelsAndRepo': {
+      const models = new Set(action.models);
+      const sameModels = models.size === state.models.size && [...models].every((id) => state.models.has(id));
+      if (sameModels && action.repo === state.repo) {
+        return state;
+      }
+      return applyFilterChange(state, {
+        models: sameModels ? state.models : models,
+        repo: action.repo
+      }, runById);
+    }
     case 'setRepo':
       return action.repo === state.repo
         ? state

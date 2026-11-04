@@ -768,6 +768,104 @@ table,
   stroke-width: 1.5px;
 }
 
+.repo-bars__svg,
+.model-bars__svg {
+  display: block;
+  overflow: visible;
+}
+
+.repo-bars__hit,
+.model-bars__hit {
+  fill: transparent;
+}
+
+.repo-bars__bar,
+.repo-bars__repo-label {
+  cursor: pointer;
+}
+
+/* the drawn outline marks the keyboard cursor; the group outline would wrap the whole chart */
+.repo-bars__bars:focus-visible,
+.repo-bars__repos:focus-visible {
+  outline: none;
+}
+
+.repo-bars__fill,
+.model-bars__fill {
+  shape-rendering: crispEdges;
+}
+
+.repo-bars__ci,
+.repo-bars__cap {
+  stroke-width: 1px;
+}
+
+.repo-bars__repo-label,
+.repo-bars__model-label,
+.repo-bars__value,
+.model-bars__model-label,
+.model-bars__value {
+  fill: var(--color-text);
+  font-size: var(--font-size-label);
+  font-variant-numeric: tabular-nums;
+  dominant-baseline: middle;
+}
+
+.repo-bars__repo-label {
+  font-weight: 600;
+}
+
+.repo-bars__model-label,
+.model-bars__model-label {
+  text-anchor: end;
+}
+
+.repo-bars__value {
+  paint-order: stroke;
+  stroke: var(--color-surface);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.repo-bars__bar.is-dimmed text,
+.repo-bars__repo-label.is-dimmed,
+.model-bars__model-label.is-dimmed {
+  fill: var(--color-text-secondary);
+}
+
+.repo-bars__axis .domain {
+  display: none;
+}
+
+.repo-bars__axis .tick line {
+  stroke: var(--color-axis);
+}
+
+.repo-bars__axis .tick text {
+  fill: var(--color-text-secondary);
+  font-size: var(--font-size-label);
+  font-family: var(--font-family);
+}
+
+.repo-bars__outline {
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 1.5px;
+  pointer-events: none;
+}
+
+.repo-bars__note {
+  margin-top: var(--space-3);
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+}
+
+.model-bars__title {
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-small);
+  font-weight: 600;
+}
+
 /* Breakpoint is literal: custom properties are not allowed in media queries. */
 @media (max-width: 900px) {
   .view-grid--split {

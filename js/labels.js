@@ -8,6 +8,7 @@ const ptBR = d3.formatLocale({
 const formatInteger = ptBR.format(',d');
 const formatOneDecimal = ptBR.format(',.1f');
 const formatTwoDecimals = ptBR.format(',.2f');
+const formatDollars = ptBR.format('$,.2f');
 
 export const LABELS = {
   filterBar: {
@@ -31,6 +32,47 @@ export const LABELS = {
     selected: 'Selecionada',
     yes: 'sim',
     no: 'não'
+  },
+  repoBars: {
+    ariaLabel: 'Taxa de resolução por repositório e modelo. Use as setas para cima e para baixo para '
+      + 'percorrer as barras e Enter para filtrar o modelo e o repositório.',
+    repoAriaLabel: 'Repositórios. Use as setas para cima e para baixo e Enter para filtrar o repositório.',
+    hint: 'Clique numa barra para filtrar o modelo e o repositório, ou no nome para filtrar só o repositório.',
+    legend: {
+      overall: 'Taxa geral do modelo',
+      interval: 'Intervalo de 95% (Wilson)'
+    },
+    noRuns: 'Nenhuma instância passa pelo filtro de dificuldade atual.',
+    tooltip: {
+      resolved: 'Resolvidas',
+      interval: 'Intervalo de 95%',
+      overall: 'Taxa geral do modelo'
+    },
+    table: {
+      caption: 'Taxa de resolução por repositório e modelo, com o intervalo de 95% de Wilson',
+      repo: 'Repositório',
+      resolved: 'Resolvidas',
+      instances: 'Instâncias',
+      rate: 'Taxa',
+      lower: 'IC 95% inferior',
+      upper: 'IC 95% superior',
+      overall: 'Taxa geral do modelo',
+      highlighted: 'Em destaque'
+    }
+  },
+  modelBars: {
+    runs: 'Execuções',
+    notAvailable: '—',
+    cost: {
+      title: 'Custo total (US$)',
+      tooltip: 'Custo total',
+      tableCaption: 'Custo total por modelo nas execuções filtradas'
+    },
+    steps: {
+      title: 'Mediana de passos',
+      tooltip: 'Mediana de passos',
+      tableCaption: 'Mediana de passos por modelo nas execuções filtradas'
+    }
   },
   parallel: {
     axes: {
@@ -161,6 +203,60 @@ export function formatDecimal(value) {
 export function formatPoints(points) {
   const sign = points > 0 ? '+' : points < 0 ? '−' : '';
   return `${sign}${formatTwoDecimals(Math.abs(points))} p.p.`;
+}
+
+export function formatCurrency(value) {
+  return formatDollars(value);
+}
+
+export function formatMedian(value) {
+  return Number.isInteger(value) ? formatInteger(value) : formatOneDecimal(value);
+}
+
+function joinList(items) {
+  return items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} e ${items[items.length - 1]}`;
+}
+
+export function formatResolvedOf(resolved, n, rate) {
+  const noun = n === 1 ? 'instância' : 'instâncias';
+  return `${formatCount(resolved)} de ${formatCount(n)} ${noun} (${formatPercent(rate)})`;
+}
+
+export function formatInterval(lower, upper) {
+  return `${formatPercent(lower)} a ${formatPercent(upper)}`;
+}
+
+export function formatOverallRateLabel(difficultyLabels) {
+  return difficultyLabels.length === 0
+    ? LABELS.repoBars.tooltip.overall
+    : `Taxa do modelo em ${joinList(difficultyLabels)}`;
+}
+
+export function formatRepoBarTitle(modelLabel, repo) {
+  return `${modelLabel} em ${repo}`;
+}
+
+export function formatRepoBarSentence({ modelLabel, bar, overallLabel, overallRate }) {
+  return `${formatRepoBarTitle(modelLabel, bar.repo)}: ${formatResolvedOf(bar.resolved, bar.n, bar.rate)}, `
+    + `intervalo de 95% de ${formatInterval(bar.lower, bar.upper)}. ${overallLabel}: ${formatPercent(overallRate)}.`;
+}
+
+export function formatRepoLabelCursor(repo, n, isFiltered) {
+  const action = isFiltered ? 'Enter remove o filtro' : 'Enter filtra este repositório';
+  return `${repo}, ${formatCount(n)} ${n === 1 ? 'instância' : 'instâncias'}. ${action}.`;
+}
+
+export function formatSmallReposNote(repos, minInstances) {
+  if (repos.length === 0) {
+    return '';
+  }
+  const verbs = repos.length === 1 ? 'fica fora do gráfico por ter' : 'ficam fora do gráfico por terem';
+  const list = joinList(repos.map((repo) => formatRepoOption(repo.id, repo.count)));
+  return `${list} ${verbs} menos de ${formatCount(minInstances)} instâncias.`;
+}
+
+export function formatModelTotalRuns(runs) {
+  return `${formatCount(runs)} ${runs === 1 ? 'execução' : 'execuções'}`;
 }
 
 export function formatRunCounter(count, total) {

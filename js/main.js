@@ -3,6 +3,8 @@ import { createState } from './state.js';
 import { LABELS } from './labels.js';
 import { readTheme } from './theme.js';
 import { createFilterBar } from './components/filter-bar.js';
+import { createRepoBars } from './views/repo-bars.js';
+import { createModelCostBars, createModelStepsBars } from './views/model-bars.js';
 import { createParallelCoordinates } from './views/parallel-coordinates.js';
 import { createTransitionGraph } from './views/transition-graph.js';
 import { createEventSequence } from './views/event-sequence.js';
@@ -30,6 +32,9 @@ async function start() {
 
   const views = [
     createFilterBar(document.querySelector('#filter-bar'), context),
+    createRepoBars(document.querySelector('#view-repo-bars'), context),
+    createModelCostBars(document.querySelector('#view-model-cost'), context),
+    createModelStepsBars(document.querySelector('#view-model-steps'), context),
     createParallelCoordinates(document.querySelector('#view-parallel'), context),
     createTransitionGraph(document.querySelector('#view-transitions'), context),
     createEventSequence(document.querySelector('#view-sequence'), context),
