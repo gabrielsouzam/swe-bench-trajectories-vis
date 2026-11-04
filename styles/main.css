@@ -260,6 +260,11 @@ table,
   height: var(--mark-line-width);
 }
 
+.legend__swatch--tick {
+  width: var(--mark-line-width);
+  height: calc(var(--line-height) * 1em);
+}
+
 .tooltip {
   position: fixed;
   z-index: 20;

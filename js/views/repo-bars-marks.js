@@ -19,9 +19,9 @@ const barKey = (bar) => `${bar.repo}|${bar.model}`;
 export function createRepoBarMarks(svg, theme) {
   const { color } = theme;
   const palette = {
-    neutral: { bar: color.axis, inner: color.surface, outer: color.textSecondary },
-    active: { bar: color.text, inner: color.surface, outer: color.textSecondary },
-    dimmed: { bar: color.grid, inner: color.axis, outer: color.axis }
+    neutral: { bar: color.axis, inner: color.surface, outer: color.textSecondary, tick: color.text },
+    active: { bar: color.text, inner: color.surface, outer: color.textSecondary, tick: color.text },
+    dimmed: { bar: color.grid, inner: color.axis, outer: color.axis, tick: color.axis }
   };
 
   const gridLayer = svg.append('g').attr('class', 'repo-bars__grid').attr('aria-hidden', 'true');
@@ -103,7 +103,6 @@ export function createRepoBarMarks(svg, theme) {
       .attr('stroke', color.surface)
       .attr('stroke-width', theme.size.lineWidth + CASING_EXTRA);
     bars.select('.repo-bars__tick')
-      .attr('stroke', color.text)
       .attr('stroke-width', theme.size.lineWidth);
     bars.select('.repo-bars__model-label')
       .attr('x', REPO_LABEL_WIDTH + MODEL_LABEL_WIDTH - LABEL_GAP).attr('y', middle)
@@ -128,6 +127,7 @@ export function createRepoBarMarks(svg, theme) {
       bars.select('.repo-bars__fill').attr('fill', (bar) => colors(bar).bar);
       bars.select('.repo-bars__ci--inner').attr('stroke', (bar) => colors(bar).inner);
       bars.select('.repo-bars__ci--outer').attr('stroke', (bar) => colors(bar).outer);
+      bars.select('.repo-bars__tick').attr('stroke', (bar) => colors(bar).tick);
       bars.select('.repo-bars__cap--lower')
         .attr('stroke', (bar) => (bar.rate > bar.lower ? colors(bar).inner : colors(bar).outer));
       bars.select('.repo-bars__cap--upper')

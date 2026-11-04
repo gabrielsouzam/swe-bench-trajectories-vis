@@ -40,7 +40,7 @@ export function createRepoBars(container, { data, state, theme }) {
   const header = root.append('div').attr('class', 'view-header');
   header.append('p').attr('class', 'view-header__summary').text(labels.hint);
   createLegend(header.node(), [
-    { label: labels.legend.overall, color: theme.color.text, shape: 'line' },
+    { label: labels.legend.overall, color: theme.color.text, shape: 'tick' },
     { label: labels.legend.interval, color: theme.color.textSecondary, shape: 'line' }
   ]);
   const emptyMessage = root.append('p').attr('class', 'view-header__summary').property('hidden', true)
@@ -107,10 +107,13 @@ export function createRepoBars(container, { data, state, theme }) {
     });
   }
 
-  function clickBar(bar) {
+  function isBarFilter(bar) {
     const { models: modelFilter, repo } = currentState;
-    const isSameFilter = modelFilter.size === 1 && modelFilter.has(bar.model) && repo === bar.repo;
-    state.dispatch(isSameFilter
+    return modelFilter.size === 1 && modelFilter.has(bar.model) && repo === bar.repo;
+  }
+
+  function clickBar(bar) {
+    state.dispatch(isBarFilter(bar)
       ? { type: 'setModelsAndRepo', models: [], repo: null }
       : { type: 'setModelsAndRepo', models: [bar.model], repo: bar.repo });
   }
@@ -154,7 +157,12 @@ export function createRepoBars(container, { data, state, theme }) {
     marks.showOutline(box);
     showBarTooltip(pointAt(box), bar);
     announcer.text(formatRepoBarSentence({
-      modelLabel: modelLabels.get(bar.model), bar, overallLabel: overallLabel(), overallRate: modelRates.get(bar.model)
+      modelLabel: modelLabels.get(bar.model),
+      bar,
+      overallLabel: overallLabel(),
+      overallRate: modelRates.get(bar.model),
+      emphasis: emphasisOf(bar),
+      isFiltered: isBarFilter(bar)
     }));
   }
 

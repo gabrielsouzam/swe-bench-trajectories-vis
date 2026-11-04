@@ -236,9 +236,17 @@ export function formatRepoBarTitle(modelLabel, repo) {
   return `${modelLabel} em ${repo}`;
 }
 
-export function formatRepoBarSentence({ modelLabel, bar, overallLabel, overallRate }) {
+const BAR_FILTER_STATUS = {
+  neutral: '',
+  active: ' Está no filtro atual.',
+  dimmed: ' Fora do filtro atual.'
+};
+
+export function formatRepoBarSentence({ modelLabel, bar, overallLabel, overallRate, emphasis, isFiltered }) {
+  const action = isFiltered ? 'Enter remove o filtro' : 'Enter filtra este modelo e repositório';
   return `${formatRepoBarTitle(modelLabel, bar.repo)}: ${formatResolvedOf(bar.resolved, bar.n, bar.rate)}, `
-    + `intervalo de 95% de ${formatInterval(bar.lower, bar.upper)}. ${overallLabel}: ${formatPercent(overallRate)}.`;
+    + `intervalo de 95% de ${formatInterval(bar.lower, bar.upper)}. ${overallLabel}: ${formatPercent(overallRate)}.`
+    + `${BAR_FILTER_STATUS[emphasis]} ${action}.`;
 }
 
 export function formatRepoLabelCursor(repo, n, isFiltered) {
