@@ -21,10 +21,10 @@ export function createParallelAxes(meta) {
     { id: 'difficulty', kind: 'ordinal', value: (run) => run.difficultyGroup },
     { id: 'steps', kind: 'log', value: (run) => run.steps },
     { id: 'failedCommands', kind: 'log', value: (run) => run.failedCommands },
-    { id: 'edit', kind: 'log', value: (run) => run.categoryCounts[editIndex] },
     { id: 'execute', kind: 'log', value: (run) => run.categoryCounts[executeIndex] },
-    { id: 'test', kind: 'log', value: (run) => run.categoryCounts[testIndex] },
     { id: 'environment', kind: 'log', value: (run) => run.categoryCounts[environmentIndex] },
+    { id: 'test', kind: 'log', value: (run) => run.categoryCounts[testIndex] },
+    { id: 'edit', kind: 'log', value: (run) => run.categoryCounts[editIndex] },
     { id: 'patchLines', kind: 'log', value: (run) => run.patchLines }
   ];
 }
