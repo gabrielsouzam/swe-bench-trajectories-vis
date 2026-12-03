@@ -70,8 +70,22 @@
 
       <footer id="method" class="method" aria-labelledby="method-title">
         <h2 id="method-title" class="method__title">Método e limitações</h2>
-        <p>[método e limitações a escrever]</p>
-        <p>Fontes: [a escrever]. Código: [link do repositório].</p>
+        <p>Os dados são as trajetórias públicas do mini-SWE-agent 2.0.0 rodando quatro modelos nas 500 instâncias do SWE-bench Verified. Cada comando foi classificado em uma de dez categorias por meio de expressões regulares. A dificuldade é a estimativa dos anotadores da OpenAI para o tempo que um engenheiro experiente levaria, agrupada em três faixas.</p>
+        <p>Limitações:</p>
+        <ul class="method__list">
+          <li>As relações mostradas indicam associações e não necessariamente causalidade. Execuções longas falham mais, mas a demora pode refletir uma dificuldade não foi captada.</li>
+          <li>Comando com erro nem sempre é sinal ruim. Cerca de 32% deles são rodar código, muitas vezes o script de reprodução do bug falhando de propósito, e cerca de 20% são localização, quase sempre um grep sem resultado.</li>
+          <li>Das 2.000 execuções, 10 ficaram sem edição detectada, em que 5 não editaram e 5 editaram por um caminho que a classificação não reconheceu.</li>
+          <li>No grafo de transições, a passagem submissão → submissão aparece forte nas resolvidas de todos os modelos por conta do envio ter cerca de três comandos e pesa mais nas execuções curtas.</li>
+        </ul>
+        <p>Fontes:</p>
+        <ul class="method__list">
+          <li>SWE-bench Verified, conjunto de dados: <a href="https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified">https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified</a></li>
+          <li>Resultados e trajetórias das execuções: <a href="https://github.com/SWE-bench/experiments">https://github.com/SWE-bench/experiments</a></li>
+          <li>mini-SWE-agent: <a href="https://github.com/SWE-agent/mini-swe-agent">https://github.com/SWE-agent/mini-swe-agent</a></li>
+          <li>Anotação de dificuldade pela OpenAI: <a href="https://openai.com/index/introducing-swe-bench-verified/">https://openai.com/index/introducing-swe-bench-verified/</a></li>
+        </ul>
+        <p>Código: [link do repositório].</p>
         <p>Gabriel de Souza Mendes · MDCC/UFC</p>
       </footer>
     </div>

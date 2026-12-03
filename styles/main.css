@@ -448,8 +448,15 @@ svg [tabindex]:focus:not(:focus-visible) {
   margin-bottom: var(--space-2);
 }
 
-.method p + p {
+.method p + p,
+.method__list + p {
   margin-top: var(--space-2);
+}
+
+.method__list {
+  margin: var(--space-1) 0 0;
+  padding-left: var(--space-5);
+  overflow-wrap: anywhere;
 }
 
 .method a {
