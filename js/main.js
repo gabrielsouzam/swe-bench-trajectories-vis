@@ -52,7 +52,8 @@ async function start() {
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
+    // Esc inside a form control belongs to it (closing the repo list), not to the selection
+    if (event.key === 'Escape' && !event.target.closest('select, input')) {
       state.dispatch({ type: 'clearSelection' });
     }
   });

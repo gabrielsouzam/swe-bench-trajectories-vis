@@ -15,7 +15,7 @@ import { createAxesLayer } from './parallel-coordinates-axes.js';
 
 const HEIGHT = 440;
 const MARGIN = { top: 64, right: 64, bottom: 16, left: 96 };
-const LINE_ALPHA = 0.15;
+const LINE_ALPHA = 0.3;
 const SELECTED_ALPHA = 0.6;
 const FOCUS_HALO_WIDTH = 4;
 const HOVER_DISTANCE = 5;
