@@ -4,7 +4,7 @@ Página web interativa que compara quatro modelos rodando o mesmo agente (mini-S
 
 ## Ver o site
 
-Publicado em: [link do GitHub Pages]
+Publicado em: [https://gabrielsouzam.github.io/swe-bench-trajectories-vis/](https://gabrielsouzam.github.io/swe-bench-trajectories-vis/)
 
 Para rodar localmente, na raiz do repositório:
 
