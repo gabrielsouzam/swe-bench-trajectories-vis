@@ -74,7 +74,7 @@ export function createFilterBar(container, { data, state }) {
     modelButtons.attr('aria-pressed', (model) => String(currentState.models.has(model.id)));
     difficultyButtons.attr('aria-pressed', (group) => String(currentState.difficultyGroups.has(group.index)));
     repoSelect.property('value', currentState.repo ?? ALL_REPOS_VALUE);
-    clearButton.property('disabled', !hasActiveFilters(currentState));
+    clearButton.property('disabled', !hasActiveFilters(currentState) && currentState.selection.size === 0);
     counter.text(formatRunCounter(filterRuns(runs, currentState).length, runs.length));
   }
 

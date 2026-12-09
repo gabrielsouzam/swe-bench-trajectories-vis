@@ -30,6 +30,10 @@ function toggleInSet(set, value) {
   return next;
 }
 
+function sameSet(a, b) {
+  return a.size === b.size && [...a].every((value) => b.has(value));
+}
+
 function applyFilterChange(state, changes, runById) {
   const next = { ...state, ...changes };
   const clipped = clipSelection(state.selection, runById, next);
@@ -49,7 +53,7 @@ export function reduce(state, action, runById) {
       return applyFilterChange(state, { models: new Set(action.models) }, runById);
     case 'setModelsAndRepo': {
       const models = new Set(action.models);
-      const sameModels = models.size === state.models.size && [...models].every((id) => state.models.has(id));
+      const sameModels = sameSet(models, state.models);
       if (sameModels && action.repo === state.repo) {
         return state;
       }
@@ -57,6 +61,21 @@ export function reduce(state, action, runById) {
         models: sameModels ? state.models : models,
         repo: action.repo
       }, runById);
+    }
+    case 'applyScene': {
+      const filters = {
+        models: sameSet(new Set(action.models), state.models) ? state.models : new Set(action.models),
+        repo: action.repo,
+        difficultyGroups: sameSet(new Set(action.difficultyGroups), state.difficultyGroups)
+          ? state.difficultyGroups
+          : new Set(action.difficultyGroups)
+      };
+      const next = { ...state, ...filters };
+      const selection = clipSelection(new Set(action.runIds), runById, next);
+      next.selection = sameSet(selection, state.selection) ? state.selection : selection;
+      return FILTER_KEYS.every((key) => next[key] === state[key]) && next.selection === state.selection
+        ? state
+        : next;
     }
     case 'setRepo':
       return action.repo === state.repo
@@ -69,12 +88,15 @@ export function reduce(state, action, runById) {
         runById
       );
     case 'clearFilters':
-      return hasActiveFilters(state)
+      // also drops the selection: guided scenes like P2 select runs without any filter,
+      // and the button must still bring the page back to its initial state
+      return hasActiveFilters(state) || state.selection.size > 0
         ? {
           ...state,
           models: state.models.size === 0 ? state.models : new Set(),
           repo: null,
-          difficultyGroups: state.difficultyGroups.size === 0 ? state.difficultyGroups : new Set()
+          difficultyGroups: state.difficultyGroups.size === 0 ? state.difficultyGroups : new Set(),
+          selection: state.selection.size === 0 ? state.selection : new Set()
         }
         : state;
     case 'setSelection':

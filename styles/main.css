@@ -1122,3 +1122,32 @@ svg [tabindex]:focus:not(:focus-visible) {
   font-size: var(--font-size-small);
   color: var(--color-text-secondary);
 }
+
+.scene {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin: calc(var(--space-2) - var(--space-5)) 0 var(--space-5);
+}
+
+.scene__button {
+  min-height: 32px;
+  padding: var(--space-1) var(--space-4);
+  border: 1px solid var(--color-text);
+  border-radius: var(--radius);
+  background: var(--color-text);
+  color: var(--color-on-text);
+  font: inherit;
+  font-size: var(--font-size-small);
+  cursor: pointer;
+}
+
+.scene__status {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-small);
+}
+
+.scene__status[hidden] {
+  display: none;
+}

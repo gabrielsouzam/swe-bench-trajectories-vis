@@ -243,6 +243,9 @@ export const LABELS = {
       highlighted: 'Em destaque'
     }
   },
+  scenes: {
+    button: 'Ver o achado'
+  },
   loadError: 'Não foi possível carregar os dados. Abra a página por um servidor local (python3 -m http.server) em vez de abrir o arquivo diretamente.'
 };
 
@@ -252,6 +255,20 @@ export const MODEL_SHORT_LABELS = {
   'claude-4-5-haiku-high': 'Haiku',
   'gpt-5-mini': 'GPT-5 mini'
 };
+
+const SCENE_CAPTIONS = {
+  p1: ({ modelLabel }) => `Mostrando o ${modelLabel} em destaque nas barras`,
+  p2: ({ modelLabel, count, min }) =>
+    `Mostrando as ${formatCount(count)} execuções do ${modelLabel} com ${formatCount(min)} passos ou mais`,
+  p3: ({ modelLabel }) => `Mostrando a curva do ${modelLabel} em destaque`,
+  p4: ({ modelLabel, count, fromLabel, toLabel }) =>
+    `Mostrando as ${formatCount(count)} execuções do ${modelLabel} com ${fromLabel.toLowerCase()} seguido de ${toLabel.toLowerCase()}`,
+  p5: ({ count }) => `Mostrando as ${formatCount(count)} instâncias de 1 hora ou mais`
+};
+
+export function formatSceneCaption(sceneId, params) {
+  return SCENE_CAPTIONS[sceneId](params);
+}
 
 export function formatCount(value) {
   return formatInteger(value);

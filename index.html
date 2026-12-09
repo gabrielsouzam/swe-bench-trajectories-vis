@@ -24,6 +24,7 @@
         <section id="p1" class="section" aria-labelledby="p1-title">
           <h2 id="p1-title" class="section__title">Quais modelos resolvem mais, em quais repositórios e a que custo?</h2>
           <p class="section__finding">O Claude 4.5 Opus resolve 76,8% das instâncias e fica em primeiro em oito dos nove repositórios. Cada instância resolvida custou US$ 0,98 com ele e US$ 0,08 com o GPT-5 mini, que resolve 56,2%. É possível notar uma maior diferença percentual entre os repositórios do que entre os modelos, visto que a média dos quatro vai de 85,9% no scikit-learn a 20,0% no pylint-dev.</p>
+          <div id="scene-p1" class="scene"></div>
           <div class="view-grid view-grid--split">
             <div id="view-repo-bars" class="view" role="figure" aria-label="Taxa de resolução por repositório e modelo"></div>
             <div class="view-stack">
@@ -36,6 +37,7 @@
         <section id="p2" class="section" aria-labelledby="p2-title">
           <h2 id="p2-title" class="section__title">Execuções que resolvem se comportam de forma diferente das que falham?</h2>
           <p class="section__finding">A visualização ilustra que execuções que falham são mais longas, onde no modelo Opus, as que passam de 50 passos resolvem 46,4%, contra 88,3% nas que terminam antes de 30. Além disso, os comandos com erro não possuem tanto impacto, visto que a mediana nas falhas fica em torno de um ou dois acima da das resolvidas, e no GPT-5 mini é a mesma. O tipo de tarefa "Rodar código" por muitas vezes também acompanha a falha, onde no Opus resolve 46,9% com 10 ou mais desses comandos e 82,6% com até 3.</p>
+          <div id="scene-p2" class="scene"></div>
           <div class="view-grid">
             <div id="view-scatter" class="view" role="figure" aria-label="Passos e comandos com erro por execução, um painel por modelo"></div>
             <div id="view-parallel" class="view" role="figure" aria-label="Coordenadas paralelas dos atributos de cada execução"></div>
@@ -45,6 +47,7 @@
         <section id="p3" class="section" aria-labelledby="p3-title">
           <h2 id="p3-title" class="section__title">Quantos passos cada modelo precisa para chegar à sua taxa final?</h2>
           <p class="section__finding">Os quatro modelos chegam a 95% da taxa final usando entre 43% e 53% do maior número de passos que tiveram, com o GPT-5 mini em 31 de 72, o Opus em 56 de 109, o Haiku em 103 de 241 e o DeepSeek em 132 de 250. Um limite nesse ponto tiraria no máximo 5% da taxa de cada modelo. Por exemplo, no Opus ela cairia de 76,8% para 73,2%.</p>
+          <div id="scene-p3" class="scene"></div>
           <div class="view-grid">
             <div id="view-step-limit" class="view" role="figure" aria-label="Taxa de resolução sob limite de passos"></div>
           </div>
@@ -53,6 +56,7 @@
         <section id="p4" class="section" aria-labelledby="p4-title">
           <h2 id="p4-title" class="section__title">Que sequências de comandos separam as execuções que resolvem das que falham?</h2>
           <p class="section__finding">No Opus, o sinal mais claro de falha é rodar código logo depois de rodar código. Essa passagem é 5,7% das transições nas falhas e 3,2% nas resolvidas, e as execuções que a repetem 5 vezes ou mais resolvem 45,3%. Nos demais modelos foi possível enxergar outro padrão, com o GPT-5 mini falhando mais na alternância entre leitura e localização, o Haiku resolvendo mais quando encadeia testes, e no DeepSeek não teve nenhuma passagem com diferença maior do que 0,6 p.p.</p>
+          <div id="scene-p4" class="scene"></div>
           <div class="view-grid">
             <div id="view-transitions" class="view" role="figure" aria-label="Grafo de transições entre categorias de comando"></div>
             <div id="view-sequence" class="view" role="figure" aria-label="Sequência de comandos das execuções selecionadas"></div>
@@ -62,6 +66,7 @@
         <section id="p5" class="section" aria-labelledby="p5-title">
           <h2 id="p5-title" class="section__title">Os modelos falham nas mesmas instâncias?</h2>
           <p class="section__finding">Em boa parte, sim. Na visualização fica claro que os quatro resolvem as mesmas 245 instâncias, e 90 não são resolvidas por nenhum. Quando três modelos resolvem, quem falha é o GPT-5 mini em 61 de 81 casos. Quando só um resolve, é o Opus em 27 de 43. As instâncias mais difíceis concentram as falhas comuns, em que das 45 de 1 hora ou mais, só 5 são resolvidas pelos quatro e 26 por nenhum.</p>
+          <div id="scene-p5" class="scene"></div>
           <div class="view-grid">
             <div id="view-heatmap" class="view" role="figure" aria-label="Resultado de cada modelo em cada instância"></div>
           </div>

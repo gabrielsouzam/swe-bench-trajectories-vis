@@ -2,7 +2,9 @@ import { loadData } from './data.js';
 import { createState } from './state.js';
 import { LABELS } from './labels.js';
 import { readTheme } from './theme.js';
+import { SCENES } from './derive/scenes.js';
 import { createFilterBar } from './components/filter-bar.js';
+import { createSceneButton } from './components/scene-button.js';
 import { createRepoBars } from './views/repo-bars.js';
 import { createModelCostBars, createModelStepsBars } from './views/model-bars.js';
 import { createScatterPlot } from './views/scatter-plot.js';
@@ -42,7 +44,8 @@ async function start() {
     createStepLimit(document.querySelector('#view-step-limit'), context),
     createTransitionGraph(document.querySelector('#view-transitions'), context),
     createEventSequence(document.querySelector('#view-sequence'), context),
-    createOutcomeMatrix(document.querySelector('#view-heatmap'), context)
+    createOutcomeMatrix(document.querySelector('#view-heatmap'), context),
+    ...SCENES.map((scene) => createSceneButton(document.querySelector(`#scene-${scene.id}`), context, scene))
   ];
 
   state.subscribe((currentState, changedKeys) => {
