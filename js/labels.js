@@ -246,6 +246,9 @@ export const LABELS = {
   scenes: {
     button: 'Ver o achado'
   },
+  introExamples: {
+    caption: (instance, model) => `Cinco comandos de ${instance}, resolvido pelo ${model}`
+  },
   loadError: 'Não foi possível carregar os dados. Abra a página por um servidor local (python3 -m http.server) em vez de abrir o arquivo diretamente.'
 };
 

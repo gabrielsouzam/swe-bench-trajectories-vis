@@ -13,6 +13,7 @@ import { createStepLimit } from './views/step-limit.js';
 import { createTransitionGraph } from './views/transition-graph.js';
 import { createEventSequence } from './views/event-sequence.js';
 import { createOutcomeMatrix } from './views/outcome-matrix.js';
+import { createIntroExamples } from './views/intro-examples.js';
 
 function showLoadError(error) {
   console.error(error);
@@ -45,6 +46,7 @@ async function start() {
     createTransitionGraph(document.querySelector('#view-transitions'), context),
     createEventSequence(document.querySelector('#view-sequence'), context),
     createOutcomeMatrix(document.querySelector('#view-heatmap'), context),
+    createIntroExamples(document.querySelector('#intro-examples'), context),
     ...SCENES.map((scene) => createSceneButton(document.querySelector(`#scene-${scene.id}`), context, scene))
   ];
 
